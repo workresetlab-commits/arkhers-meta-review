@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArkHers — Facebook Reels Publishing Demo</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">Meta Review Demonstration</p>
+      <h1>ArkHers</h1>
+      <p class="lede">Publish a Reel to a Facebook Page that you administer.</p>
+    </header>
+
+    <section class="notice" aria-label="Disclosure">
+      <strong>Public audience</strong>
+      <span>Page Reels published by this demo use Facebook's public Page audience.</span>
+    </section>
+
+    <section class="card" id="auth-card">
+      <div class="section-heading">
+        <div>
+          <p class="step">Step 1</p>
+          <h2>Facebook Login</h2>
+        </div>
+        <span class="status" id="auth-status">Checking…</span>
+      </div>
+      <p>Sign in as a Page administrator. ArkHers only displays Pages returned by Facebook for this authorized account.</p>
+      <a class="button primary" id="login-button" href="/auth/login">Continue with Facebook</a>
+      <a class="button" id="logout-link" href="/auth/logout">Sign out</a>
+    </section>
+
+    <section class="card hidden" id="publish-card">
+      <div class="section-heading">
+        <div>
+          <p class="step">Steps 2–4</p>
+          <h2>Publish a Reel</h2>
+        </div>
+        <span class="status good">Authorized</span>
+      </div>
+      <form id="publish-form">
+        <label for="page-select">Select a Page</label>
+        <select id="page-select" name="pageId" required></select>
+        <p class="hint">Only Pages with the CREATE_CONTENT task are shown. The protected Satun Page is never shown.</p>
+
+        <label for="video-file">Choose Reel video</label>
+        <input id="video-file" name="video" type="file" accept="video/mp4,video/*" required>
+        <p class="hint">Use an MP4 Reel, 3–90 seconds, preferably 9:16.</p>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="3" maxlength="2200" placeholder="Describe this Reel"></textarea>
+
+        <label class="checkbox"><input id="public-confirm" type="checkbox" required> I understand this Reel will be published publicly on the selected Page.</label>
+        <button class="button primary" id="publish-button" type="submit">Publish Reel</button>
+      </form>
+      <p class="error hidden" id="form-error" role="alert"></p>
+    </section>
+
+    <section class="card hidden" id="result-card" aria-live="polite">
+      <p class="step">Verification</p>
+      <h2>Publication result</h2>
+      <dl>
+        <dt>Reel ID</dt><dd id="result-id">—</dd>
+        <dt>Status</dt><dd id="result-status">—</dd>
+        <dt>Permalink</dt><dd><a id="result-link" href="#" target="_blank" rel="noreferrer">—</a></dd>
+      </dl>
+      <p class="hint">A successful API response is not treated as public verification until the permalink is checked from an account that is not an app or Page administrator.</p>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
